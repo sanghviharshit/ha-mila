@@ -3,13 +3,13 @@
 import logging
 from typing import List
 from benedict import benedict
-from homeassistant.const import CONCENTRATION_MICROGRAMS_PER_CUBIC_METER
 from homeassistant.helpers.entity import Entity
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from homeassistant.components.sensor import SensorStateClass, SensorDeviceClass
 
 from milasdk import MilaApi
 
+from ..const import UNIT_UG_M3
 from ..util import camel_case_split, coalesce
 from .device import MilaDevice
 
@@ -66,7 +66,7 @@ class MilaLocation(MilaDevice):
                 "Station PM2.5",
                 "outdoorStation.sensor.latest.value",
                 device_class=SensorDeviceClass.PM25,
-                uom=CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
+                uom=UNIT_UG_M3,
                 state_class=SensorStateClass.MEASUREMENT,
             ),
             MilaLocationPathSensor(

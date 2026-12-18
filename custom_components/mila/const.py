@@ -1,4 +1,17 @@
 """Constants used by the Mila integration."""
+
+# Use modern concentration units when available, with a fallback for older HA.
+try:
+    from homeassistant.const import UnitOfDensity, UnitOfRatio
+
+    UNIT_PPM = UnitOfRatio.PARTS_PER_MILLION
+    UNIT_UG_M3 = UnitOfDensity.MICROGRAMS_PER_CUBIC_METER
+except ImportError:
+    from homeassistant.const import (
+        CONCENTRATION_PARTS_PER_MILLION as UNIT_PPM,
+        CONCENTRATION_MICROGRAMS_PER_CUBIC_METER as UNIT_UG_M3,
+    )
+
 DOMAIN = "mila"
 
 ATTRIBUTION = "Data provided by Mila"
