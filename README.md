@@ -29,6 +29,10 @@ Log in with your Milacares account.
 
 The integration will detect all air purifier devices registered to your account. Each device will expose a fan, air quality, switches and other related sensors. These can be added to your Lovelace UI using any component that supports it. By default your entity's name will correspond to the name of the Air Purifier device, which results in the entity `fan.hallway_air_purifier` being created. You can override the name and entity ID in Home Assistant's entity settings.
 
+### Removing an old air purifier
+
+If you remove an air purifier from your Mila account, its device stays in Home Assistant. To delete it, reload the integration, open the device's page and select *Delete* from the three-dot menu. Air purifiers that are still on your account can't be deleted.
+
 ## Integration
 
 ### Google Assistant, Alexa, Homekit
